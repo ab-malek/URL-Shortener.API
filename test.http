@@ -1,0 +1,30 @@
+### Register a new user
+POST http://localhost:5215/api/auth/public/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "testuser@example.com",
+  "password": "Password123!"
+}
+
+### Login with the registered user
+POST http://localhost:5215/api/auth/public/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "Password123!"
+}
+
+### Shorten a URL
+POST http://localhost:5215/api/urls/shorten
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInVuaXF1ZV9uYW1lIjoidGVzdHVzZXIiLCJyb2xlIjoiUk9MRV9VU0VSIiwibmJmIjoxNzc5MTM0MTI2LCJleHAiOjE3NzkzMDY5MjYsImlhdCI6MTc3OTEzNDEyNn0.Qqivm4LJh8qrL8wohTbtE20IJ5TOAtslAI3WSdan2Q4
+Content-Type: application/json
+
+{
+  "originalUrl": "https://www.youtube.com"
+}
+
+### Retrieve the original URL using the short code
+GET http://localhost:5215/hPARp788
